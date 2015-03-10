@@ -4,7 +4,7 @@ Core api classes are:
 * `TransactionManager` transaction (unit of work) manager 
 * `Provider<connection type>` provides thread bound connection object inside unit of work
 * `TxTemplate<connection type>` transactional template simplifies transaction handling (used internally by @Transactional annotation)
-* `SpecificTxTemplate` special version of tx template with connection object passing to callback
+* `SpecificTxTemplate<connection type>` special version of tx template with connection object passing to callback
 * `UserManager` allows changing user outside or inside transaction
 * `DatabaseManager` is responsible for lifecycle and pools initialization, may be useful only for loaded types check
 
