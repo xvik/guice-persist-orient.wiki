@@ -18,6 +18,11 @@ See [orient object mapping documentation](http://www.orientechnologies.com/docs/
 * JPA annotations can be used to [define cascades](http://www.orientechnologies.com/docs/last/orientdb.wiki/Object-Database.html#cascade-deleting)
 * JPA @Id annotation may be used to bind object id (String or Object to bind as RID)
 
+### Graph types
+
+Graph types are usual types with just one difference: its root class must extend V or E (for vertex or edge).
+You may register scheme class (even with default orient mapper) and later make it as `extends V` and it will be valid vertex type, usable for graph api. Extended annotations support this case (@EdgeType, @VertexType).
+
 ### Extended mapper
 
 Extended mapper provides additional annotations:
@@ -34,6 +39,10 @@ Extended mapper provides additional annotations:
 * `@Mandatory` - marks property as mandatory
 
 New annotations could be implemented easily as plugins.
+
+Remember that scheme created from objects maintain same hierarchy as your objects. E.g. if you use provided `VersionedEntity` class as base class for entities, it will be also registered in scheme (nothing bad, you may not notice it).
+But for graphs hierarchies its more important: both vertex and edge objects can't extend same class (root class in hierarchy must extend V or E).
+So if you use `@VertexType` or `@EdgeType` annotations make sure their hierarchy not intersect.
 
 ### Usage
 
