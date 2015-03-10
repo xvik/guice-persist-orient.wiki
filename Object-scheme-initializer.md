@@ -103,3 +103,5 @@ Consider using singleton scope extensions. If you will choose prototype scope, t
 `SchemeDescriptor` object is passed to all extension methods and contains some basic context info. Extension may need to modify descriptor state: e.g. if extension drops existing class in before method, it must set descriptor.initialRegistartion = true.
 
 All provided annotations are extensions. Use them as examples.
+
+`AbstractObjectInitializer` may be used as base class for custom classpath scan model resolution strategy.
