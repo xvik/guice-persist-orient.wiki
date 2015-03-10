@@ -120,6 +120,8 @@ userManager.executeWithUser('user', 'password', new SpecificUserAction<Void>() {
 
 Must be called outside of transaction. This method modifies connection credentials.
 
+Nester user override is not allowed (for simplicity), but still user could be changed inside transaction.
+
 To change user inside transaction:
 
 ```java
@@ -133,6 +135,7 @@ userManager.executeWithTxUser('user', new SpecificUserAction<Void>() {
 
 Must be called inside transaction. Changes user inside current connection using ODatabase.setUser(user) api.
 This change will affect security checks (probably the most common use case).
+Nested user override is not allowed (for simplicity).
 
 Note: `PersistentContext` provides shortcut only for changing user inside transaction.
 
