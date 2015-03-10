@@ -10,6 +10,11 @@ Core api classes are:
 
 `PersistentContext` combines all most used api for simplified usage (no need to remember everything, just one class). It's not used internally and exist just for public usage. Could be replaced (or extended).
 
+Annotations:
+* @Transactional - defines transaction scope
+* @TxType - used with transaction annotation to specify transaction type
+* @Retry - catches and retries methods failed with orient ONeedRetryExcepion
+
 ### Transaction manager
 
 Unit of work manager. Used to start/stop/rollback transaction. Used internally by all other tx api.
