@@ -1,5 +1,3 @@
-# Migration guide from v2.x to v3
-
 v3 brings orient 2 compatibility and contains many breaking changes.
 
 ## Breaking changes
