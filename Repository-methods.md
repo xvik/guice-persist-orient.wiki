@@ -68,18 +68,18 @@ List<Model> positional(String name)
 
 For example, script will not work with '?' positional but works which ':0' named-positional.
 
-### El expressions
+### El variables
 
-All commands support el expressions.
+All commands support el variables.
 
 For example:
 
 ```java
-@Query("select from ${type})
+@Query("select from ${type}")
 List selectAll(@ElVar("type") String type);
 ```
 
-Such variables are inserted in query string before actual execution.
+Such variables are inserted into query string before actual execution.
 In theory may be used even to provide sql parts, but be careful with it.
 
 By default you can use generics as el variables:
@@ -111,13 +111,13 @@ Update query return type could be `void`, `int`, `long`, `Integer` and `Long`.
 
 Insert query:
 
-``java
+```java
 @Query("insert into Model (name) values (?)")
 Model insert(String name)
 ``
 Internally OSQLSynchQuery used for selects and OCommandSQL for updates and inserts.
 
-Docuemntation links:
+Documentation links:
 * [SQL](http://www.orientechnologies.com/docs/last/orientdb.wiki/SQL.html)
 * [functions](http://www.orientechnologies.com/docs/last/orientdb.wiki/SQL-Functions.html)
 * [methods](http://www.orientechnologies.com/docs/last/orientdb.wiki/SQL-Methods.html)
@@ -186,6 +186,8 @@ void update(String name)
 This may be not the best way in all cases, but it works (due to implementation specifics simple query will fail in concurrent cases).
 Also, note as positional parameter used as named. Script doesn't work with positional parameters, but it works like this.
 
+Internally OCommandScript used.
+
 ### @AsyncQuery
 
 Executes query [asynchronously](http://www.orientechnologies.com/docs/last/orientdb.wiki/Document-Database.html#asynchronous-query). 
@@ -199,6 +201,8 @@ void select(@Listen OCommandResultListener listener)
 ```
 
 Returned result will be passed to provided listener (always as ODocument).
+
+Internally OSQLAsynchQuery used.
 
 ### Command parameter annotations
 
