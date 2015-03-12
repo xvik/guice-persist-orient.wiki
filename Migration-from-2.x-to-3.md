@@ -89,7 +89,7 @@ Default mixins renamed:
 
 * ObjectCrudMixin -> `ObjectCrud`
 * DocumentCrudMixin -> `DocumentCrud`
-* PaginationMixin -> `PageSupport`
+* PaginationMixin -> `Pagination`
 
 `ObjectCrud` now have methods to detach objects (unproxy), because orient 2 denies using proxies outside of transactions (new finder annotation @DetachResult could automatically detach objects).
 
