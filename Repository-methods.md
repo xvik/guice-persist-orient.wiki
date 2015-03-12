@@ -392,6 +392,23 @@ List<Model> all()
 
 Will return empty (or incomplete) result if query executes longer than 200 milliseconds.
 
+Internally timeout set using OCommandRequest.setTimeout() method.
+
+#### @LockStrategy
+
+Sets locking strategy for command. 
+
+```java
+@Query("update Model set name = ?")
+@LockStrategy(OStorage.LOCKING_STRATEGY.KEEP_EXCLUSIVE_LOCK)
+List<Model> update(String name)
+```
+
+Supported strategies: NONE, DEFAULT, KEEP_SHARED_LOCK, KEEP_EXCLUSIVE_LOCK.
+By default, it's NODE.
+
+Internally strategy set using OCommandRequestAbstract.setLockStrategy() method.
+
 ## @Delegate method
 
 Delegates execution to other guice bean method. 
