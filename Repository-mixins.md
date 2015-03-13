@@ -143,7 +143,9 @@ It relies on model class to resolve model type, but, as described above, even em
 `Pagination` mixin provides simple pagination for your object entity or document (but document should have reference type, at least to specify schema type name (may be empty class))
 
 ```java
-public interface MyEntityDao extends ObjectCrud<MyEntity>, Pagination<MyEntity, MyEntity> {}
+@Transactional
+@ProvidedBy(DynamicSingletonProvider.class)
+public interface MyEntityRepository extends ObjectCrud<MyEntity>, Pagination<MyEntity, MyEntity> {}
 ...
 // return page
 Page page = repository.getPage(1, 20);
