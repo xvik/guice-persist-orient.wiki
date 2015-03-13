@@ -125,7 +125,7 @@ Usage:
 public interface ModelRepository extends ObjectCrud<Model> {}
 ```
 
-### Docuement crud
+#### Docuement crud
 
 Provide basic crud operations for document connection. 
 Usage:
@@ -138,7 +138,7 @@ public interface ModelRepository extends DocumentCrud<Model> {}
 
 It relies on model class to resolve model type, but, as described above, even empty class may be used (just to define scheme class name).
 
-### Pagination
+#### Pagination
 
 `Pagination` mixin provides simple pagination for your object entity or document (but document should have reference type, at least to specify schema type name (may be empty class))
 
@@ -154,7 +154,7 @@ Pagination provides 3 methods:
 * `getAll` - paginated data selection
 * `getCount` - count of all entities
 
-#### Implementation
+##### Implementation
 
 Pagination implementation is a very good example mixin:
 
