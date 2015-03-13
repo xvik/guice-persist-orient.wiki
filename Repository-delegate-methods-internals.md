@@ -58,4 +58,4 @@ ParamInfo contains target method parameter position, which you will use to set c
 As with command, amend extension may be registered globally or defined as annotation on repository method. 
 All steps are the same as with command, so will omit description.
 
-Delegate amend extension could just modify arguments, and I dont know any good usage example for this (that's why no bundled amend annotations provided for method).
+Delegate amend extension could just modify arguments, and I dont know any good usage example for this (that's why no bundled amend annotations provided for delegates: usually, param extensions are more than enough).
