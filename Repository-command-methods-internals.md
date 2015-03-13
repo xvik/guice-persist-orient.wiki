@@ -150,7 +150,7 @@ Note that KEY is public. This will allow you to use it in unit tests and possibl
 That's all, extension could be used in command method:
 
 ```java
-@Query("select from Model)
+@Query("select from Model")
 List select(@MyCustomParam String param);
 ```
 
@@ -201,7 +201,7 @@ Implementation guideline is the same as with params: use public KEY field and cu
 Extension could be used like this:
 
 ```java
-@Query("select from Model)
+@Query("select from Model")
 @MyCustomAmend
 List select();
 ```
