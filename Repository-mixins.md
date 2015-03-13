@@ -7,9 +7,9 @@ Java generics plays major role in mixins: as you read before exact method return
 Generics resolution is implemented as separate lib [generics-resolver](https://github.com/xvik/generics-resolver).
 
 Toc:
-* Command mixins
-* Delegate mixins
-* Bundled mixins
+* [Command mixins](#command-mixins)
+* [Delegate mixins](#delegate-mixins)
+* [Bundled mixins](#bundled-mixins)
 
 ### Command mixins
 
@@ -110,9 +110,9 @@ public interface ModelRepository extends ObjectCrud<Model> {}
 ### Bundled mixins
 
 Predefined mixins:
-* ObjectCrud - crud operations for object repositories
-* DocumentCrud - crud operations for document repositories
-* Pagination - pagination support for object or document repositories
+* `ObjectCrud` - crud operations for object repositories
+* `DocumentCrud` - crud operations for document repositories
+* `Pagination` - pagination support for object or document repositories
 
 #### Object crud
 
@@ -150,9 +150,9 @@ Page page = repository.getPage(1, 20);
 ```
 
 Pagination provides 3 methods:
-* getPage - receive composed page object
-* getAll - paginated data selection
-* getCount - count of all entities
+* `getPage` - receive composed page object
+* `getAll` - paginated data selection
+* `getCount` - count of all entities
 
 #### Implementation
 
