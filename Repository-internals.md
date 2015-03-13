@@ -6,6 +6,42 @@ Runtime proxies could be also used (and where used initially) but this way guice
 
 Repositories are build using plugin architecture. Each repository annotation is a plugin and can be replaced if requied.
 
+## How repositories work
+
+Repository method executor `RepositoryMethodInterceptor` is applied using guice aop: to all methods with annotations, annotated with `@RepositoryMethod`.
+It is not allowed to use multiple repository method annotations on the same method. If any repository contains such method guice context startup will fail (checked explicitly).
+
+During context startup descriptors not computed! This would slow down startup significantly. 
+Descriptor is always computed on first method call. 
+So if context start successfully it doesn't mean all repository methods are valid.
+
+On repository method call, `MethodDescriptorFactory` either return cached method descriptor or: 
+* Calls method extension to create descriptor 
+* Extension creates descripotor and initialize required fields (possibly set hints in descriptor)
+* Extension calls `SpiService.process` with `ParamsContext` instance in order to resolve all extensions
+  - Spi service calls `ParamsService` to process all parameters and param extensions
+  - At the end of params processing params service calls `ParamsContext.process` which analyze all parameters info (and additional information provided by extensions) and creates method specific parameters context and assigns it to method context
+  - Next `AmendExtensionsService` called to resolve all compatible amend extensions.
+  - Parameters extensions (holder in ParamsContext) are also checked is they are amend extensions
+  - Sorted list of compatible amend extensions (including global) is assigned to descriptor object
+  - At the end `ResultService` called to find converter extensions 
+  - Result service compose `ResultConversionDescriptor` and assigns it to method descriptor
+* After descriptor is created by extension
+  - Method return type analyzed to compose result descriptor (descriptor.result filed). Affected by returnCollectionHint hint.
+  - Using result analysis, executor instance selected and assigned to descriptor (descriptor.executor). Affected by connectionHint.
+* Method extension assigned to descriptor object (as Provider).
+
+Execution:
+* Extension obtained from descriptor and called to perform execution
+* Extension executes all amend extension from descriptor
+* Extension use executor from descriptor if required (e.g. command extension use it to execute query and delegate use it to obtain connection instance in @Connection extension)
+* Extension returns raw execution result
+
+Result conversion:
+* Default result converter is called (if not disabled by result extension) to convert result
+* Call result conversion extension if defined
+* Finally result returned
+
 ## Repository extensions
 
 Repositories support 4 types of extensions:
@@ -165,37 +201,3 @@ Also, extensions may use descriptor hint to affect executor selection (executor 
 
 Default executor implementations may be overridden in `RepositoryModule`.
 As with connections support, executors are registered according to classpath.
-
-## How repositories work
-
-Repository method executor `RepositoryMethodInterceptor` is applied using guice aop: to all methods with annotations, annotated with `@RepositoryMethod`.
-It is not allowed to use multiple repository method annotations on the same method. If any repository contains such method guice context startup will fail (checked explicitly).
-
-During context startup descriptors not computed! This would slow down startup significantly. 
-Descriptor is always computed on first method call. 
-So if context start successfully it doesn't mean all repository methods are valid.
-
-On repository method call, `MethodDescriptorFactory` either return cached method descriptor or: 
-* calls method extension to create descriptor 
-* Extension creates descripotor and initialize required fields (possibly set hints in descriptor)
-* Extension calls `SpiService.process` with `ParamsContext` instance in order to resolve all extensions
-  - Spi service calls `ParamsService` to process all parameters and param extensions
-  - At the end of params processing params service calls `ParamsContext.process` which analyze all parameters info (and additional information provided by extensions) and creates method specific parameters context and assigns it to method context
-  - Next `AmendExtensionsService` called to resolve all compatible amend extensions.
-  - Parameters extensions (holder in ParamsContext) are also checked is they are amend extensions
-  - Sorted list of compatible amend extensions (including global) is assigned to descriptor object
-  - At the end `ResultService` called to find converter extensions 
-  - Result service compose `ResultConversionDescriptor` and assigns it to method descriptor
-* After descriptor is created by extension
-  - Method return type analyzed to compose result descriptor (descriptor.result filed). Affected by returnCollectionHint hint.
-  - Using result analysis, executor instance selected and assigned to descriptor (descriptor.executor). Affected by connectionHint.
-* Method extension assigned to descriptor object (as Provider).
-
-To execute method:
-* Extension obtained from descriptor and called to perform execution
-* Extension executes all amend extension from descriptor
-* Extension use executor from descriptor if required (e.g. command extension use it to execute query and delegate use it to obtain connection instance in @Connection extension)
-* Extension returns raw execution result
-* Default result converter is called (if not disabled by result extension) to convert result
-* If result extension used its called
-* Finally result returned
