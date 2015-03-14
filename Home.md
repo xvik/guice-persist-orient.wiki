@@ -14,7 +14,7 @@ Usage
 * [[Cache]]
 
 Advanced
-* [[Connection pools]]
-* [[How repositories work]]
+* [[Connection pools | Pools]]
+* [[How repositories work | Repository internals]]
 * [[Writing command extensions | Repository command methods internals]]
 * [[Writing delegate extensions | Repository delegate methods internals]]
