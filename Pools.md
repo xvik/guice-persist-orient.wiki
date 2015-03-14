@@ -7,6 +7,23 @@ Default pool implementations:
 
 Pools are registered in `OrientModule`'s `configurePools()` method. You can override it to register your own pool implementations.
 
+Custom pools registration example:
+
+```java
+public class MyOrientModule extends OrientModule {
+
+    @Override
+    protected void configurePools() {
+        bindPool(ODatabaseDocumentTx.class, DocumentPool.class);
+        bindPool(OObjectDatabaseTx.class, ObjectPool.class);
+        bindPool(OrientGraph.class, MyCustomGraphPool.class);
+        // note that for graph few entities could be provided: OrientGraph, OrientGraphNoTx, OrientBaseGraph.
+        // default implementation registers additional providers to handle all cases
+        // see ru.vyarus.guice.persist.orient.support.pool.GraphPoolBinder
+    }
+}
+```
+
 Default pool implementation maintains only pool for documents (using `OPartitionedDatabasePoolFactory`).
 Other pools use document connection to construct object and graph connection objects.
 This merges different connections transactions (change in one connection type will be visible in all others).
