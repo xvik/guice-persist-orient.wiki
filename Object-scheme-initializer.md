@@ -127,7 +127,7 @@ Note that index names are global in orient, so define unique names.
 If index with specified name is registered, and index type is the same nothing will be done.
 If existing index type is different - it will be recreated with required type.
 
-Composing index fields are not checked.
+If existing index build with different fields, error will be thrown.
 
 #### @DropIndexes
 Drops existing indexes.
@@ -186,7 +186,7 @@ Note that index names are global in orient, so define unique names.
 If index with specified name is registered, and index type is the same nothing will be done.
 If existing index type is different - it will be recreated with required type.
 
-Index field(s) not checked for existing index.
+If existing index build with different fields, error will be thrown.
 
 #### @Readonly
 Marks property as readonly (orient scheme marker)
