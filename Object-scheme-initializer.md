@@ -18,6 +18,17 @@ See [orient object mapping documentation](http://www.orientechnologies.com/docs/
 * JPA annotations can be used to [define cascades](http://www.orientechnologies.com/docs/last/orientdb.wiki/Object-Database.html#cascade-deleting)
 * JPA @Id annotation may be used to bind object id (String or Object to bind as RID)
 
+Most useful are id and version mapping:
+
+```java
+@Id
+private String id;
+@Version
+private Long version;
+```
+
+Version property is required for optimistic transactions (enabled by default).
+
 ### Graph types
 
 Graph types are usual types with just one difference: its root class must extend V or E (for vertex or edge).
