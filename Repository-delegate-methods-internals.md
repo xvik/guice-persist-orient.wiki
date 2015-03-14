@@ -18,7 +18,7 @@ Repository method context is also accessible with paramsContext.getCallerContext
 
 ### Implementing delegate parameter extension
 
-Assuming you already read [[command methods extension guide| Repository command methods internals], some details omitted.
+Assuming you already read [[command methods extension guide| Repository command methods internals]], some details omitted.
 
 ```java
 @Target(PARAMETER)
