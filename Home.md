@@ -5,7 +5,7 @@ Update
 * [[Migration from 2.x to 3]]
 
 Usage
-* [[https://github.com/xvik/guice-persist-orient/wiki/Core-API]]
+* [[Core API]]
 * [[Mapping scheme from object | Object scheme initializer]]
 * [[Repository command methods]]
 * [[Repository delegate methods]]
