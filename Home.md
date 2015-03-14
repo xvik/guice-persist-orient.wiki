@@ -10,11 +10,11 @@ Usage
 * [[Repository command methods]]
 * [[Repository delegate methods]]
 * [[Repository result handling]]
-* [[Repository mixins]]
+* [[Using repository hierarchies (mixins) | Repository mixins]]
 * [[Cache]]
 
 Advanced
-* [[Pools]]
-* [[Repository internals]]
+* [[Connection pools]]
+* [[How repositories work]]
 * [[Writing command extensions | Repository command methods internals]]
 * [[Writing delegate extensions | Repository delegate methods internals]]
