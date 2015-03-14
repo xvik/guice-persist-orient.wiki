@@ -200,4 +200,16 @@ User may influence executor selection mechanism by setting required connection t
 Also, extensions may use descriptor hint to affect executor selection (executor selection performed after descriptor creation and all extensions processing).
 
 Default executor implementations may be overridden in `RepositoryModule`.
+
+```java
+public class MyRepositoryModule extends RepositoryModule {
+    @Override
+    protected void configureExecutors() {
+          bindExecutor(CustomDocumentFinderExecutor.class);
+          bindExecutor(CustomObjectFinderExecutor.class);
+          bindExecutor(CustomGraphFinderExecutor.class);
+    }      
+}
+```
+
 As with connections support, executors are registered according to classpath.
