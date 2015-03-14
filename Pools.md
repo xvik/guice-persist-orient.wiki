@@ -28,6 +28,8 @@ Default pool implementation maintains only pool for documents (using `OPartition
 Other pools use document connection to construct object and graph connection objects.
 This merges different connections transactions (change in one connection type will be visible in all others).
 
+`OGlobalConfiguration.DB_POOL_MAX` used as max pools size (for OPartitionedDatabasePoolFactory).
+
 Connection may be acquired from pool only inside unit of work. Connection object is bound to thread local inside pool, returning always the same instance during transaction.
 
 Actual orient transaction is started only when connection object is obtained from pool.
