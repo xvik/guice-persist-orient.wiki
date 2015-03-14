@@ -52,7 +52,9 @@ Repositories support 4 types of extensions:
 
 ### Method extension
 
-Repository method execution consists of two phases: method descriptor creation and execution. Descriptor is created on first call and cached. This is required, because this way first call will be slow, but will be able to perform any heavy computations to validate definition and extensions processing and prepare everything for fast execution on future calls.
+Repository method execution consists of three phases: method descriptor creation, execution and result conversion. Descriptor is created on first call and cached. This is required, because this way first call will be slower, but will be able to perform any heavy computations to validate definition and extensions processing and prepare everything for fast execution on future calls.
+
+##### Method descriptor
 
 Repository descriptor object must extend `RepositoryMethodDescriptor`. Each method could have unique descriptor or some methods could share the same descriptor type.
 For example, @Query, @Function, @AsyncQuery use the same descriptor type `SqlCommandDescriptor` and @Script use uxtended `ScriptCommandMethodDescriptor`.
@@ -62,6 +64,8 @@ There are two hint fields in RepositoryMethodDescriptor: returnCollectionHint an
 Extension may set them to affect return collection type (handled by result converter) and guide executor selection.
 
 Descriptor object will be passed to all extension, so it defines which data will be visible to all method specific extensions. Internally root descriptor has extDescriptors map to let extensions store any extension specific data.
+
+##### Repository method extension
 
 Repository method is defined by annotation, annotated with `@RepositoryMethod`. Annotation contains actual extension class, which implements `RepositoryMethodExtension`.
 
@@ -73,15 +77,17 @@ Generics are **very important**!
 Descriptor object also must be generified with supporting amend extensions type (see amend extesnions below). Only extension knows how it would be executed and so only it could define extension interface and properly use it. 
 For example, command and delegate methods are completely different and so use different extensions interface.
 
-Method extension defines param context object extending `ParamsContext`. Params context is used by parameter extensions. It's methods define core parameter types.
-For example, command extensions support positional and named query arguments and also el varables (in query string). Delegate support only target method parameters.
-
-Also, params context in responsible for main descriptor update after all parameter extensions processed: it validates all parameters info and updates descriptor for fast processing on execution. Read more about it in parameters extensions section below. 
-
 Method annotation is searched on methods and on type. You can limit exact extension scope when defining  annotation target.
 For example, command extensions applies only to method and delegate could be defined on type.
 
 Extension must call `SpiService.process` method to resolve all amend extension, process parameters and extensions and resolve result converter extensions.
+
+##### Parameters context
+
+Method extension defines param context object extending `ParamsContext`. Params context is used by parameter extensions. It's methods define core parameter types.
+For example, command extensions support positional and named query arguments and also el varables (in query string). Delegate support only target method parameters.
+
+Also, params context in responsible for main descriptor update after all parameter extensions processed: it validates all parameters info and updates descriptor for fast processing on execution. Read more about it in parameters extensions section below. 
 
 ### Parameter extension
 
@@ -106,13 +112,13 @@ If parameter extension doesn't implement compatible amend extension interface it
 Parameter extension is checked for amend extension compatibility using amend extension type defined in main descriptor generic (RepositoryMethodDescriptor, generic E).
 
 Implementation guideline:
-Define public static String filed KEY as extension class full name.
-Define extension specific descriptor object. 
-During parameters processing, validate (if possible), fill specific descriptor and save it in main descriptor:
+* Define public static String filed KEY as extension class full name.
+* Define extension specific descriptor object. 
+* During parameters processing, validate (if possible), fill specific descriptor and save it in main descriptor:
 descriptor.extDescriptors.put(KEY, specificDescriptor).
-For validation use MethodDefinitionException.chec() static method to check and throw exception.
-In amend extension method you can obtain descriptor descriptor.extDescriptors.get(KEY) and use it.
-During execution (in amend extension methods) use MethodExecutionException.checkExec static method to check and throw exception.
+* For validation use MethodDefinitionException.chec() static method to check and throw exception.
+* In amend extension method you can obtain descriptor descriptor.extDescriptors.get(KEY) and use it.
+* During execution (in amend extension methods) use MethodExecutionException.checkExec static method to check and throw exception.
 
 Only one parameter extension annotation could be defined on single method parameter.
 
