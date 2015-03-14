@@ -87,6 +87,21 @@ select from ${T}
 
 where T is generic of query method declaring class (read more about hierarchies below).
 
+Another example is oauth providers connection: suppose you have multiple auth providers and user object has property for each provider id. To avoid writing multiple queries for searching user by provider id, we can do like this:
+
+```java
+@Query("select from User where ${provider} = ?")
+Optional<User> findByProvider(@ElVar("provider") AuthProvider provider, String providerId);
+```
+
+Where AuthProvider is enum:
+
+```java
+public enum AuthProvider {
+   google, facebook, twitter
+}
+```
+
 ### @Query
 
 Query methods used for queries (select/update/insert).
