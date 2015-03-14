@@ -208,4 +208,4 @@ Extension could be used like this:
 List select();
 ```
 
-See @Timeout and @LickStartegy as implemetation examples.
+See @Timeout and @LockStrategy as implemetation examples.
