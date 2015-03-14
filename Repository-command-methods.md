@@ -240,7 +240,7 @@ You are not restricted to use only this annotation: you may write your own exten
 
 #### @ElVar
 
-Marks parameter as el variable (variables are substituted in query before execution).
+Marks parameter as [el variable](#el-variables) (variables are substituted in query before execution).
 
 ```java
 @Query("select from Model where ${prop} = ?")
