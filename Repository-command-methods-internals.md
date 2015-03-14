@@ -5,6 +5,8 @@ Command method extensions applied to all command extensions:
 * `@Script` - script call (sql, js etc)
 * `@AsyncQuery` - async query call
 
+Read [[Repository internals]] first for better understanding
+
 ## Common command features
 
 Commands generally support:
