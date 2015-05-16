@@ -379,7 +379,6 @@ List<ODocument> findWhere(@ElVar("cond") String cond, @DynamicParams Object... p
 ### Command amend annotations
 
 * `@Timeout` - defines query timeout and timeout strategy
-* `@LockStrategy` - defines query lock strategy
 
 Amend annotations may be used directly on method, on class (to apply for all methods) or on root repository type (to apply to all inherited mixins).
 Command amend methods doesn't affect delegate methods (only if you define command amend annotation directly on delegate method it will cause error, because obviously it's impropriate usage)
@@ -405,18 +404,3 @@ List<Model> all()
 Will return empty (or incomplete) result if query executes longer than 200 milliseconds.
 
 Internally timeout set using OCommandRequest.setTimeout() method.
-
-#### @LockStrategy
-
-Sets locking strategy for command. 
-
-```java
-@Query("update Model set name = ?")
-@LockStrategy(OStorage.LOCKING_STRATEGY.KEEP_EXCLUSIVE_LOCK)
-List<Model> update(String name)
-```
-
-Supported strategies: NONE, DEFAULT, KEEP_SHARED_LOCK, KEEP_EXCLUSIVE_LOCK.
-By default, it's NODE.
-
-Internally strategy set using OCommandRequestAbstract.setLockStrategy() method.
