@@ -44,7 +44,7 @@ Class:
 * [@RenameFrom](#renamefrom) - renames existing scheme class before class registration
 * [@Recreate](#recreate) - drop and create fresh scheme on each start
 * [@CompositeIndex](#compositeindex) - creates composite index for class (index span multiple properties)
-* [@CompositeLuceneIndex](#compositeluceneindex) - creates composite lucen index for class (index span multiple properties)
+* [@CompositeLuceneIndex](#compositeluceneindex) - creates composite lucene index for class (index span multiple properties)
 * [@DropIndexes](#dropindexes) - drops existing indexes on start
 
 Field:
