@@ -117,7 +117,7 @@ Predefined mixins:
 * [EdgeTypeSupport](#edgetypesupport) - support for exact edge object type
 * [Pagination](#pagination) - pagination support for object or document repositories
 
-#### DocuementCrud
+#### DocumentCrud
 
 Provide basic crud operations for document connection. 
 Usage:
