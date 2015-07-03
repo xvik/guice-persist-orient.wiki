@@ -37,17 +37,25 @@ You may register scheme class (even with default orient mapper) and later make i
 ### Extended mapper
 
 Extended mapper provides additional annotations:
-* `@EdgeType` - register class as edge type
-* `@VertexType` - register class as vertex type
-* `@RenameFrom` - renames existing scheme class before class registration
-* `@Recreate` - drop and create fresh scheme on each start
-* `@CompositeIndex` - creates composite index for class (index span multiple properties)
-* `@DropIndexes` - drops existing indexes on start
-* `@RenamePropertyFrom` - renames existing scheme property before class registration
-* `@Index` - creates index for annotated field
-* `@Readonly` - marks property as readonly
-* `@ONotNull` - marks property as not null
-* `@Mandatory` - marks property as mandatory
+
+Class:
+* [@EdgeType](#edgetype) - register class as edge type
+* [@VertexType](#vertextype) - register class as vertex type
+* [@RenameFrom](#renamefrom) - renames existing scheme class before class registration
+* [@Recreate](#recreate) - drop and create fresh scheme on each start
+* [@CompositeIndex](#compositeindex) - creates composite index for class (index span multiple properties)
+* [@CompositeLuceneIndex](#compositeluceneindex) - creates composite lucen index for class (index span multiple properties)
+* [@DropIndexes](#dropindexes) - drops existing indexes on start
+
+Field:
+* [@RenamePropertyFrom](#renamepropertyfrom) - renames existing scheme property before class registration
+* [@Index](#index) - creates index for annotated field
+* [@FulltextIndex](#fulltextindex) - creates fulltext index for annotated field
+* [@LuceneIndex](#luceneindex) - creates lucene index for annotated field
+* [@Readonly](#readonly) - marks property as readonly
+* [@ONotNull](#onotnull) - marks property as not null
+* [@Mandatory](#mandatory) - marks property as mandatory
+* [@CaseInsensitive](#caseinsensitive) - marks property as case insensitive
 
 New annotations could be implemented easily as plugins.
 
@@ -140,6 +148,33 @@ If existing index type is different - it will be recreated with required type.
 
 If existing index build with different fields, error will be thrown.
 
+#### @CompositeLuceneIndex
+
+Creates composite [lucene fulltext index](http://orientdb.com/docs/last/orientdb-lucene.wiki/Full-Text-Index.html) (index span multiple properties).
+
+[Orient-lucene](https://github.com/orientechnologies/orientdb-lucene/wiki) dependency must be installed to use lucne index.
+
+```java
+@CompositeLuceneIndex(name = "test", fields = ["foo", "bar"], analyzer = EnglishAnalyzer)
+public class MyModel {...}
+```
+
+For multiple indexes creation use wrapper:
+```java
+@CompositeIndex.List({
+   @CompositeLuceneIndex(name = "test", fields = ["foo", "bar"])
+   @CompositeLuceneIndex(name = "test2", fields = ["foo", "bar"], analyzer = EnglishAnalyzer)
+})
+public class MyModel {...}
+```
+
+Note that index names are global in orient, so define unique names.
+
+If index with specified name is registered, and index type is the same nothing will be done.
+If existing index created with different analyzer - it will be recreated with required analyzer.
+
+If existing index build with different fields or it's not lucene index, error will be thrown.
+
 #### @DropIndexes
 Drops existing indexes.
 
@@ -167,7 +202,7 @@ If specified old property does not exist, no action will be performed.
 If both properties exist error will be thrown.
 
 #### @Index
-Creates index for annotated field.
+Creates [index](http://orientdb.com/docs/last/orientdb.wiki/Indexes.html) for annotated field.
 
 ```java
 public class MyModel {
@@ -199,11 +234,63 @@ If existing index type is different - it will be recreated with required type.
 
 If existing index build with different fields, error will be thrown.
 
+Use [@CaseInsensitive](#caseinsensitive) on properties to make index case-insensitive.
+
+#### @FulltextIndex
+
+Creates [fulltext index](http://orientdb.com/docs/last/orientdb.wiki/FullTextIndex.html) for annotated field.
+Fulltext index may be created with `@Index` annotation too, but this one allows to override default parameters.
+
+```java
+public class MyModel {
+   @FulltextIndex(
+            indexRadix = false,
+            ignoreChars = "'",
+            separatorChars = "!?",
+            minWordLength = 5,
+            stopWords = ["of", "the"])
+   private String foo;
+}
+```
+
+When no annotation parameters specified - default values will be used (default in annotation are the same as orient defaults).
+
+If index name not defined it will be created by convention: <class name>.<field name>.
+For example above it will be "MyModel.foo"
+
+If index with specified name is registered, and index type and parameters are the same then nothing will be done.
+If existing index type is different or parameters are different - it will be recreated with required type or parameters.
+
+If existing index build with different fields or type different from FULLTEXT or FULLTEXT_HASH_INDEX, error will be thrown.  
+
+#### @LuceneIndex
+
+Creates [lucene fulltext index](http://orientdb.com/docs/last/orientdb-lucene.wiki/Full-Text-Index.html) for annotated field.
+
+[Orient-lucene](https://github.com/orientechnologies/orientdb-lucene/wiki) dependency must be installed to use lucene index.
+
+```java
+public class MyModel {
+    @LuceneIndex(EnglishAnalyzer)
+   private String foo;
+}
+```
+
+When analyzer is not specified default StandardAnalyzer will be used
+
+If index name not defined it will be created by convention: <class name>.<field name>.
+For example above it will be "MyModel.foo"
+
+If index with specified name is registered, and index type is the same then nothing will be done.
+If existing index type is lucene with different analyzer - it will be recreated with required analyzer.
+
+If existing index build with different fields or its not lucene index then error will be thrown.  
+
 #### @Readonly
 Marks property as readonly (orient scheme marker)
 
 ```java
-publi class MyModel {
+public class MyModel {
     @Readonly
     private String foo;
 }
@@ -212,7 +299,7 @@ publi class MyModel {
 May be used to unset readonly marker:
 
 ```java
-publi class MyModel {
+public class MyModel {
     @Readonly(false)
     private String foo;
 }
@@ -222,7 +309,7 @@ publi class MyModel {
 Marks property as not null (orient scmeme marker)
 
 ```java
-publi class MyModel {
+public class MyModel {
     @ONotNull
     private String foo;
 }
@@ -231,7 +318,7 @@ publi class MyModel {
 May be used to unset not null marker:
 
 ```java
-publi class MyModel {
+public class MyModel {
     @ONotNull(false)
     private String foo;
 }
@@ -242,7 +329,7 @@ Annotation prefixed to avoid conflicts with javax validation NotNull.
 Marks property as mandatory (orient scmeme marker)
 
 ```java
-publi class MyModel {
+public class MyModel {
     @Mandatory
     private String foo;
 }
@@ -251,8 +338,47 @@ publi class MyModel {
 May be used to unset mandatory marker:
 
 ```java
-publi class MyModel {
+public class MyModel {
     @Mandatory(false)
+    private String foo;
+}
+```
+
+#### @CaseInsensitive
+
+Marks property as case insensitive. Case insensitive properties (collate ci) are matched in case insensitive way:
+
+```sql
+select from MyModel where name = 'Test'
+```
+
+If property `name` is case insesnsitive then record with name `test` (for example) will be matched.
+
+```java
+public class MyModel {
+    @CaseInsensitive
+    private String foo;
+}
+```
+
+May be used to unset ci marker:
+
+```java
+public class MyModel {
+    @CaseInsensitive(false)
+    private String foo;
+}
+```
+
+Marking property ci also affects indexes, created on this property - they are also become ci.
+In orient ci marker for index and property are different, but if property is ci - index become ci and if index marked as ci then quite possible it will be used when you query by this property - so it may seem that property is ci too. Always marking property as ci (with annotation) removes confusion and grants more consistent behaviour.
+
+So when you need case-insensitive index use both annotations:
+
+```java
+public class MyModel {
+    @CaseInsensitive
+    @Index(...)
     private String foo;
 }
 ```
