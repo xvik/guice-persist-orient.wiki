@@ -1,10 +1,18 @@
 ## Command methods
 
+Toc
+* General info
+  * [common command options](#common-command-options)
+  * [parameters processing](#parameters)
+  * [el variables](#command-amend-annotations)
+* [supported parameter annotations](#command-methods-parameter-annotations)
+* [supported amend annotations](#command-methods-parameter-annotations)
+
 The following methods are using orient commands for execution and called command methods.
-* `@Query`  - select/update/insert query
-* `@Function` - function call
-* `@Script` - script call (sql, js etc)
-* `@AsyncQuery` - async query call
+* [@Query](#query)  - select/update/insert query
+* [@Function](#function) - function call
+* [@Script](#script) - script call (sql, js etc)
+* [@AsyncQuery](#asyncquery) - async query call
 
 ### Common command options
 
@@ -218,13 +226,14 @@ Internally OSQLAsynchQuery used.
 
 ### Command methods parameter annotations
 
-* `@Param` - named parameter
-* `@ElVar` - query variable value (substituted in string before query execution)
-* `@Var` - orient command variable ($var), may be used by query during execution
-* `@Skip` and `@Limit` - orient pagination
-* `@FetchPlan` - defines fetch plan for query
-* `@Listen` - to provide query listener (required for async queries)
-* `@DynamicParams` - map dynamic count of parameters from array/collection/map
+* [@Param](#param) - named parameter
+* [@ElVar](#elvar) - query variable value (substituted in string before query execution)
+* [@RidElVar](#ridelvar) - extract rid from provided object, document, vertex, string orid and insert into query
+* [@Var](#var) - orient command variable ($var), may be used by query during execution
+* [@Skip and @Limit](#skip-and-limit) - orient pagination
+* [@FetchPlan](#fetchplan) - defines fetch plan for query
+* [@Listen](#listen) - to provide query listener (required for async queries)
+* [@DynamicParams](#dynamicparams) - map dynamic count of parameters from array/collection/map
 
 #### @Param
 
@@ -278,6 +287,36 @@ repository.findWhen("name='luke' and nick='light'")
 ```
 
 Also, safe marker documents method safety (kind of "yes, I'm sure").
+
+#### @RidElVar
+
+A special [el variable](#elvar) to extract rid from provided object, document, vertex, ORID (object or string) and set as el variable.
+
+It is implemented as el variable and not as parameter because current orient sql parser works not so well in some cases. For example, query like `create edge from ? to ?` will not work with parameters (named too) and the only way to make it work is to embed rids directly into query `create edge from #12:1 to #12:10`.
+
+```java
+@Query('select from (traverse out from ${id})')
+List<Model> string(@RidElVar("id") String id)
+
+@Query('create edge MyEdge from ${from} to ${to}')
+void createEdge(@RidElVar("from") Object from, @RidElVar("to") Object to)
+```
+
+NOTE: from the first example it looks like `@RidElVar` could be replaced with simple `@ElVar`, but it's not: `@ElVar` will complain on string parameter because it's not safe for injection. @RidElVar always validate that provided string is valid rid (e.g. #12:11) and fail if string is not (guards from injection).
+
+You may use any supported type as variable type: ODocument, object model type, ORID, String, Vertex, Edge. By using exact type you can restrict method contract. Or use `Object` to accept all possible values (simplify usage when multiple apis used).
+
+Also, may be used for collections, arrays (or varargs). Such types will be inserted as "[rid1, rid2, rid3]" into query.
+
+```java
+@Query("select from (traverse out from ${ids})")
+public List doSmth(@RidElVar("ids") List<ODocument> ids)
+
+@Query("select from (traverse out from ${ids})")
+public List doSmth(@RidElVar("ids") Vertex... ids)
+```
+
+Objects inside collection may be of any supported type (even different objects).
 
 #### @Var
 
