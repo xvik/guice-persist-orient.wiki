@@ -84,6 +84,8 @@ public class MyModel {...}
 
 If class already registered and its root type does not have assigned superclass, it would be changed to edge type, otherwise error thrown.
 
+NOTE: since v3.2.0 (orient 2.1) multiple inheritance is available and annotation will assign superclass *directly for current class*. If any class in hierarchy already extends E then nothing will be done. If any class in hierarchy extends V exception will be thrown (class can't be edge and vertex at the same time)
+
 #### @VertexType
 Register class as vertex type. On scheme level it means root class must extend V
 
@@ -97,6 +99,8 @@ public class MyModel {...}
 ```
 
 If class already registered and its root type does not have assigned superclass, it would be changed to vertex type, otherwise error thrown.
+
+NOTE: since v3.2.0 (orient 2.1) multiple inheritance is available and annotation will assign superclass *directly for current class*. If any class in hierarchy already extends V then nothing will be done. If any class in hierarchy extends E exception will be thrown (class can't be edge and vertex at the same time)
 
 #### @RenameFrom 
 Renames existing scheme class before class registration.
