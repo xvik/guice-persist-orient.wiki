@@ -81,7 +81,7 @@ List findAll(@Generic(value = "T", genericHolder = SomeOtherMixin.class) Class m
 
 See `ObjectCrud` and `DocumentCrud` mixins for usage examples.
 
-#### @Reository
+#### @Repository
 
 Used to reference calling repository instance. 
 For example, if you sure that calling repository will contain some mixin (e.g. base mixin used for all repositories) and you need to use its methods.
