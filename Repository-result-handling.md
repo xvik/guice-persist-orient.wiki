@@ -77,7 +77,12 @@ String[] getNamesArray();
 
 Query returns collection of ODocument, but result converter will look return type and unwrap documents returning simple array.
 
-Automatic projection will work ONLY with array: if you try to set return type as List<String> you will actually get list of documents (due to type erasure this would be valid in runtime). Detection not implemented for collections because at least one element is required to check, but orient tends to return iterators (for graph connection), which mean entire iterator must be repackaged to a new one just for one check (probably redundant). To reduce this overhead, projection is triggered only by arrays (easy to check - no overhead).
+**Since 3.3.0** projection detection implemented without possible check overhead and so projection may be used with collections too:
+
+```java
+@Query("select name from Model")
+List<String> getNamesArray();
+```
 
 For graph connection this will also work:
 
