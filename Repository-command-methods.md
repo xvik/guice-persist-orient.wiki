@@ -13,6 +13,7 @@ The following methods are using orient commands for execution and called command
 * [@Function](#function) - function call
 * [@Script](#script) - script call (sql, js etc)
 * [@AsyncQuery](#asyncquery) - async query call
+* [@LiveQuery](#livequery) - live query subscription
 
 ### Common command options
 
@@ -210,8 +211,8 @@ Internally OCommandScript used.
 
 ### @AsyncQuery
 
-Executes query [asynchronously](http://www.orientechnologies.com/docs/last/orientdb.wiki/Document-Database.html#asynchronous-query). 
-Note that asynchronous execution works only with remote connection. In local connection it will be executed synchronously.
+Executes query [asynchronously](https://orientdb.com/docs/last/Document-API-Documents.html#asynchronous-queries). 
+By default, async query execution is blocking: method is blocking while listener is called (and listener is executed at the same thread). Such query is useful for dynamic filtering: results are analyzed one by one and you can manually stop further results processing.
 
 Example: 
 
@@ -220,9 +221,92 @@ Example:
 void select(@Listen OCommandResultListener listener)
 ```
 
-Returned result will be passed to provided listener (always as ODocument).
+Returned result will be passed to the provided listener (always as ODocument).
 
-Internally OSQLAsynchQuery used.
+**Since 3.3.0**
+
+Special listener type could be used to automatically convert the provided document (the same way as repository return result is converted):
+
+```java
+@AsyncQuery("select from Model")
+void select(@Listen AsyncQueryListener<Model> listener)
+```
+
+Projection will also work:
+
+```java
+@AsyncQuery("select name from Model")
+void selectProjection(@Listen AsyncQueryListener<String> listener)
+```
+
+And even conversion to graph api:
+
+```java
+@AsyncQuery("select from VertexModel")
+void selectVertex(@Listen AsyncQueryListener<Vertex> listener)
+```
+
+##### Non blocking
+
+Non blocking async query is executed truly asynchronously: listener called in a separate thread. Non blocking query may return future.
+
+```java
+@AsyncQuery(value = "select from Model", blocking = false)
+Future<List<Model>> selectNonBlock(@Listen AsyncQueryListener<Model> listener)
+```
+
+Future may be used to wait for the result:
+
+```java
+// most likely get will be called somewhere later in code and not directly after async method call
+List<Model> result = selectNonBlock().get()
+```
+
+Listener execution is wrapped with external transacton, so guice can use the same connection instance as orient in current thread. But it is highly recommended to avoid database operations inside listener because listener must execute as fast as possible (orient recommendation).
+
+Internally OSQLAsynchQuery or OSQLNonBlockingQuery used accordingly.
+
+### @LiveQuery
+
+**Since 3.3.0**
+
+Subscribe listener to orient [live query](http://orientdb.com/docs/last/Live-Query.html).
+
+Live query may use row orient listener interface:
+
+```java
+@LiveQuery("select from Model")
+int subscribe(@Listen OLiveResultListener listener)
+```
+
+Note that live query must start with "live", but this is optional as annotation already declares query as live. Anyway, you can write "live select from Model" if you want.
+
+Subscription call will return subscription token, which may be used to unsubscribe query:
+
+```java
+@Query("live unsubscribe \${token}")
+void unsubscribe(@ElVar("token") int token)
+```
+
+Special live result listener may be used with automatica conversions support (much like repository method result conversions):
+
+```java
+@LiveQuery("select from Model")
+int subscribe(@Listen LiveQueryListener<Model> listener)
+```
+
+Graph api could also be used:
+
+```java
+@LiveQuery("select from VertexModel")
+int subscribeVertex(@Listen LiveQueryListener<Vertex> listener)
+```
+
+Of course, pure document is allowed too. But note, that projections will not work here as live query always return entity.
+
+Listener execution is wrapped with external transacton, so guice can use the same connection instance as orient in current thread.
+
+OLiveQuery used for query execution.
 
 ### Command methods parameter annotations
 
@@ -368,19 +452,9 @@ If null value provided as fetch plan and no default set, then no fetch plan will
 
 #### @Listen
 
-Marks parameter as command listener. May be applied only to `OCommandResultListener` parameter.
-Listener is mostly useful together with @AsyncQuery.
+Marks parameter as command listener. Must be used together with @AsyncQuery or @LiveQuery (exact annotation defines which listener interfaces may be used). 
 
-Method with @Listen parameter must be void, because in asynchronous case it will never return anything and with synchronous query (@Query) it will always return empty list.
-
-Listener always receives ODocument instances (even with object connection). On each received object listener may return false to stop results receiving. This makes listener useful for processing huge results.
-
-Example usage with query:
-
-```java
-@Query("select from Model")
-void select(@Listen OCommandResultListener listener)
-```
+Listener will be wrapped with an external transaction, so listener code could access orient connection instance, used for listener from guice (normal connection access).
 
 #### @DynamicParams
 
