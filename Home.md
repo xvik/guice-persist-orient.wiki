@@ -1,3 +1,5 @@
+DEPRECATED Documentation was moved into new [docuemntation site](http://xvik.github.io/guice-persist-orient/)
+
 The most important topics are covered in main readme. Advanced topics and more detailed subjects are covered in this wiki. 
 So start reading from readme.
 
