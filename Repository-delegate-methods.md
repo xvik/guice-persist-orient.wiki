@@ -1,3 +1,5 @@
+**DEPRECATED** Documentation was moved into new [docuemntation site](http://xvik.github.io/guice-persist-orient/)
+
 ## @Delegate method
 
 Delegate methods delegate execution to other guice bean method. 
