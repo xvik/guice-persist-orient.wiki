@@ -1,3 +1,5 @@
+**DEPRECATED** Documentation was moved into new [docuemntation site](http://xvik.github.io/guice-persist-orient/)
+
 Core api classes are:
 * `TransactionManager` transaction (unit of work) manager 
 * `Provider<connection type>` provides thread bound connection object inside unit of work
