@@ -1,3 +1,5 @@
+**DEPRECATED** Documentation was moved into new [docuemntation site](http://xvik.github.io/guice-persist-orient/)
+
 Command method extensions applied to all command extensions:
 
 * `@Query`  - select/update/insert query
