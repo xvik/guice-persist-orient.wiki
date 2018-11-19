@@ -1,3 +1,5 @@
+**DEPRECATED** Documentation was moved into new [docuemntation site](http://xvik.github.io/guice-persist-orient/)
+
 Mixins are reusable parts, which you can use in repositories.
 
 Interfaces are perfect for writing mixins, because both interface and simple class can implement multiple interfaces and so can use any number of mixins.
