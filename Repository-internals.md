@@ -1,3 +1,5 @@
+**DEPRECATED** Documentation was moved into new [docuemntation site](http://xvik.github.io/guice-persist-orient/)
+
 Repository methods using guice aop and so they could be used in any place.
 But it's more natural to use them on interface methods.
 
