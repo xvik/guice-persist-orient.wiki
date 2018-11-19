@@ -1,3 +1,5 @@
+**DEPRECATED** Documentation was moved into new [docuemntation site](http://xvik.github.io/guice-persist-orient/)
+
 Because default object mapping is limited in some cases, custom mapper implementation provided (extending default mapper).
 
 Note: this is development time solution to quickly update scheme. Its usage in production is obviously limited.
