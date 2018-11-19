@@ -1,3 +1,5 @@
+**DEPRECATED** Documentation was moved into new [docuemntation site](http://xvik.github.io/guice-persist-orient/)
+
 ## Command methods
 
 Toc
