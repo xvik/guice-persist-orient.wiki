@@ -1,3 +1,5 @@
+**DEPRECATED** Documentation was moved into new [docuemntation site](http://xvik.github.io/guice-persist-orient/)
+
 ## Connection type detection
 
 It is very important to define complete return type, because connection type is detected from method return type. 
